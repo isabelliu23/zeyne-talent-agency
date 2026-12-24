@@ -164,6 +164,41 @@ footer{background:var(--ink);color:#C9CFD2;padding:46px 0 calc(40px + env(safe-a
   .hero p{font-size:16px}
   .btn{padding:14px 22px}
 }
+
+/* v2 visual */
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero .logo-img{width:170px;height:auto;margin:0 0 26px}
+.hero-art{position:relative;height:420px}
+.hero-art .orb{position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#E9DCC2,#C9AE7E 45%,#172A4A 100%);opacity:.9;filter:saturate(.9)}
+.tile{position:absolute;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(23,42,74,.08);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 30px rgba(23,42,74,.12);font-size:14px;animation:float 6s ease-in-out infinite}
+.tile .ti{width:36px;height:36px;border-radius:50%;background:var(--ink);color:#E9DCC2;display:flex;align-items:center;justify-content:center;flex:none}
+.tile .ti svg{width:18px;height:18px}
+.tile b{font-weight:600}
+.t1{top:18px;left:0}.t2{top:120px;right:-6px;animation-delay:-1.5s}.t3{bottom:110px;left:-10px;animation-delay:-3s}.t4{bottom:14px;right:24px;animation-delay:-4.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.band{background:var(--ink);color:#E9DCC2;overflow:hidden;white-space:nowrap;padding:16px 0;font-size:13px;letter-spacing:3px}
+.band-in{display:inline-flex;gap:26px;align-items:center;animation:scroll 40s linear infinite}
+.band i{font-style:normal;color:var(--gold)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.stats-sec{padding:44px 0;background:var(--white);border-bottom:1px solid var(--line)}
+.stats4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.stats4 .stat{background:none;padding:0}
+.stats4 .stat b{display:block;font-family:var(--serif);font-size:34px;font-weight:500;color:var(--ink)}
+.stats4 .stat span{font-size:13px;color:var(--muted);letter-spacing:1px}
+.svc{text-align:left}
+.svc .ic,.why .ic{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--ink),#2C4470);color:#E9DCC2;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.svc .ic svg,.why .ic svg{width:26px;height:26px}
+.svc{transition:transform .25s,box-shadow .25s}
+.svc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(23,42,74,.10)}
+.ev .evn{font-family:var(--serif);font-size:44px;color:#CDB78F;line-height:1;margin-bottom:12px}
+.why{text-align:center;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:26px 14px}
+.why .ic{margin:0 auto 14px}
+.why h3{font-size:16px;margin:0}
+.process{background:var(--white)}
+.step h3{margin-bottom:2px}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr}.hero-art{height:340px;max-width:420px;width:100%;margin:10px auto 0}.stats4{grid-template-columns:1fr 1fr;gap:24px}}
+@media(max-width:720px){.hero{padding-top:90px}.hero .logo-img{width:140px;margin:0 0 20px}.hero-art{height:300px}.hero-art .orb{inset:24px}.tile{font-size:13px;padding:10px 12px}.t2{right:0}.t3{left:0}.svc-grid{grid-template-columns:1fr 1fr;gap:12px}.svc{padding:20px 16px}.svc h3{font-size:17px}.svc p{font-size:13.5px}.svc .ic{width:44px;height:44px;margin-bottom:12px}.why-grid{grid-template-columns:1fr 1fr;gap:12px}}
+@media(prefers-reduced-motion:reduce){.tile,.band-in{animation:none}}
 </style>
 </head>
 <body>
@@ -188,45 +223,40 @@ footer{background:var(--ink);color:#C9CFD2;padding:46px 0 calc(40px + env(safe-a
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
-    <img class="logo-img" src="images/zeyne_logo_v2.png" alt="ZEYNE Talent Agency" onerror="this.style.display='none';document.querySelector('.logo-text').style.display='block';document.querySelector('.sub-brand').style.display='block'">
-    <div class="logo-text">ZEYNE</div>
-    <div class="sub-brand">TALENT AGENCY</div>
-    <h1>
-      <span lang="zh-Hant">高端品牌活動<br>一站式現場人手統籌</span>
-      <span lang="en">On-site staffing and VIP reception for luxury brand events</span>
-    </h1>
-    <p>
-      <span lang="zh-Hant">由機場禮儀、酒店接待、活動人員、隨行翻譯，到 VIP 行程同跨境商務車，ZEYNE 幫你一次過安排，讓每位貴賓由落機到離開都順順利利。</span>
-      <span lang="en">From airport hostesses and hotel reception to event staff, interpreters, VIP itineraries and cross-border cars, ZEYNE arranges it all in one place, so every guest is looked after from arrival to departure.</span>
-    </p>
-    <div class="btns">
-      <a class="btn solid wa-link" href="#" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4.1 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg>
-        <span lang="zh-Hant">WhatsApp 查詢</span><span lang="en">WhatsApp Us</span>
-      </a>
-      <a class="btn ghost" href="#services"><span lang="zh-Hant">睇服務</span><span lang="en">Our Services</span></a>
+  <div class="wrap hero-grid">
+    <div>
+      <img class="logo-img" src="images/zeyne-logo-crop.webp" alt="ZEYNE Talent Agency" width="480" height="458">
+      <h1>
+        <span lang="zh-Hant">高端品牌活動<br>一站式現場人手統籌</span>
+        <span lang="en">VIP reception &amp; event staffing for luxury brands</span>
+      </h1>
+      <p>
+        <span lang="zh-Hant">機場禮儀、酒店接待、活動人員、翻譯、VIP 行程同跨境商務車，一次過交俾 ZEYNE。</span>
+        <span lang="en">Airport hostesses, hotel reception, event staff, interpreters, VIP trips and cross-border cars, all in one place.</span>
+      </p>
+      <div class="btns">
+        <a class="btn solid wa-link" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4.1 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg><span lang="zh-Hant">WhatsApp 查詢</span><span lang="en">WhatsApp Us</span></a>
+        <a class="btn ghost" href="#services"><span lang="zh-Hant">睇服務</span><span lang="en">Our Services</span></a>
+      </div>
     </div>
-    <div class="areas"><span>HONG KONG</span><span>MACAU</span><span>ZHUHAI</span><span>SHENZHEN</span><span>GUANGZHOU</span></div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="orb"></div>
+      <div class="tile t1"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l20-6-20-6 3 6-3 6z"/><path d="M5 10h9"/></svg></div><b><span lang="zh-Hant">機場接待</span><span lang="en">Airport</span></b></div>
+      <div class="tile t2"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v16"/><path d="M16 10h3a1 1 0 0 1 1 1v10"/><path d="M8 8h1M11 8h1M8 12h1M11 12h1M8 16h1M11 16h1"/><path d="M2 21h20"/></svg></div><b><span lang="zh-Hant">酒店迎賓</span><span lang="en">Hotel</span></b></div>
+      <div class="tile t3"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></div><b><span lang="zh-Hant">品牌活動</span><span lang="en">Brand events</span></b></div>
+      <div class="tile t4"><div class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-3l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v3"/><path d="M3 16h18v2a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><circle cx="7" cy="14" r="1"/><circle cx="17" cy="14" r="1"/></svg></div><b><span lang="zh-Hant">跨境專車</span><span lang="en">Cross-border</span></b></div>
+    </div>
   </div>
 </header>
 
-<section class="about">
-  <div class="wrap about-grid">
-    <div>
-      <div class="eyebrow">About ZEYNE</div>
-      <h2><span lang="zh-Hant">活動公司背後嘅現場團隊</span><span lang="en">The on-site team behind your event</span></h2>
-      <p class="lead">
-        <span lang="zh-Hant">ZEYNE 長期同活動公司合作，為國際品牌嘅 VIP 活動提供接待人手同車輛安排。我們熟悉多語言工作環境，管理團隊有多年行業經驗，臨時加人、改車、改行程都可以即時調配，確保活動當日順利進行。</span>
-        <span lang="en">ZEYNE works closely with event agencies, providing reception staff and vehicles for international brands' VIP events. Our managers have years of experience in multilingual settings, and we can add staff, change cars or adjust schedules at short notice so the day runs smoothly.</span>
-      </p>
-    </div>
-    <div class="stats">
-      <div class="stat"><b>24/7</b><span lang="zh-Hant">全天候支援</span><span lang="en">Round-the-clock support</span></div>
-      <div class="stat"><b>5</b><span lang="zh-Hant">粵港澳城市</span><span lang="en">Cities across the GBA</span></div>
-      <div class="stat"><b>1:1</b><span lang="zh-Hant">VIP 專人接待</span><span lang="en">One-to-one VIP care</span></div>
-      <div class="stat"><b>中 / EN</b><span lang="zh-Hant">多語言團隊</span><span lang="en">Multilingual team</span></div>
-    </div>
+<div class="band" aria-hidden="true"><div class="band-in"><span>AIRPORT RECEPTION</span><i>✦</i><span>HOTEL HOSTESS</span><i>✦</i><span>EVENT STAFF</span><i>✦</i><span>INTERPRETERS</span><i>✦</i><span>VIP ITINERARY</span><i>✦</i><span>CROSS-BORDER CARS</span><i>✦</i><span>AIRPORT RECEPTION</span><i>✦</i><span>HOTEL HOSTESS</span><i>✦</i><span>EVENT STAFF</span><i>✦</i><span>INTERPRETERS</span><i>✦</i><span>VIP ITINERARY</span><i>✦</i><span>CROSS-BORDER CARS</span><i>✦</i></div></div>
+
+<section class="stats-sec">
+  <div class="wrap stats4">
+    <div class="stat"><b>24/7</b><span lang="zh-Hant">全天候支援</span><span lang="en">Always on</span></div>
+    <div class="stat"><b>5</b><span lang="zh-Hant">粵港澳城市</span><span lang="en">GBA cities</span></div>
+    <div class="stat"><b>1:1</b><span lang="zh-Hant">VIP 專人接待</span><span lang="en">VIP care</span></div>
+    <div class="stat"><b>中 / EN</b><span lang="zh-Hant">多語言團隊</span><span lang="en">Multilingual</span></div>
   </div>
 </section>
 
@@ -234,26 +264,13 @@ footer{background:var(--ink);color:#C9CFD2;padding:46px 0 calc(40px + env(safe-a
   <div class="wrap">
     <div class="eyebrow">Services</div>
     <h2><span lang="zh-Hant">我們的服務</span><span lang="en">What we do</span></h2>
-    <p class="lead"><span lang="zh-Hant">可以單項預約，亦可以一次過交俾我們統籌整個活動嘅接待同交通。</span><span lang="en">Book a single service, or let us coordinate the whole reception and transport plan for your event.</span></p>
     <div class="svc-grid">
-      <div class="svc"><div class="num">01</div>
-        <h3><span lang="zh-Hant">機場禮儀接待</span><span lang="en">Airport Reception</span></h3>
-        <p><span lang="zh-Hant">按每位 VIP 嘅航班時間，安排禮儀小姐喺接機大堂迎接，帶客人到上車位置；需要時有隨行翻譯一對一等候。</span><span lang="en">Hostesses meet each VIP in the arrivals hall according to their flight and guide them to their car, with one-to-one interpreters on hand when needed.</span></p></div>
-      <div class="svc"><div class="num">02</div>
-        <h3><span lang="zh-Hant">酒店接待</span><span lang="en">Hotel Reception</span></h3>
-        <p><span lang="zh-Hant">喺酒店門口安排專業禮儀小姐迎賓，引導 VIP 到前台辦理入住，留下好嘅第一印象。</span><span lang="en">Professional hostesses welcome VIPs at the hotel entrance and guide them to check-in, making a warm first impression.</span></p></div>
-      <div class="svc"><div class="num">03</div>
-        <h3><span lang="zh-Hant">活動現場人員</span><span lang="en">Event Staff</span></h3>
-        <p><span lang="zh-Hant">活動接待、賓客指引、現場協調人員，按主辦方需要靈活加減人手，臨時變動都可以即時回應。</span><span lang="en">Reception, guest guiding and on-site coordinators, scaled up or down to the organiser's needs, with quick response to last-minute changes.</span></p></div>
-      <div class="svc"><div class="num">04</div>
-        <h3><span lang="zh-Hant">翻譯及導遊</span><span lang="en">Interpreters &amp; Guides</span></h3>
-        <p><span lang="zh-Hant">為不同國家嘅貴賓安排隨行翻譯；觀光行程中每個景點都有專人講解，確保溝通順暢。</span><span lang="en">Travelling interpreters for guests from different countries, and guides at each stop on sightseeing tours so communication is easy.</span></p></div>
-      <div class="svc"><div class="num">05</div>
-        <h3><span lang="zh-Hant">VIP 行程定製</span><span lang="en">VIP Itineraries</span></h3>
-        <p><span lang="zh-Hant">按時間、預算同興趣規劃路線，代訂酒店、景點門票、米其林餐廳，亦可安排私人遊艇等特別需要。</span><span lang="en">Itineraries planned around time, budget and interests, with hotel, attraction and Michelin restaurant bookings, and special requests such as private yachts.</span></p></div>
-      <div class="svc"><div class="num">06</div>
-        <h3><span lang="zh-Hant">跨境商務車</span><span lang="en">Cross-border Cars</span></h3>
-        <p><span lang="zh-Hant">港珠澳及深圳、廣州 24 小時商務車接送，機場、酒店、活動場地點對點；大型活動可統籌整個車隊。</span><span lang="en">24-hour business cars across Hong Kong, Zhuhai, Macau, Shenzhen and Guangzhou, point to point between airport, hotel and venue, with full fleet coordination for large events.</span></p></div>
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l20-6-20-6 3 6-3 6z"/><path d="M5 10h9"/></svg></div><h3><span lang="zh-Hant">機場禮儀接待</span><span lang="en">Airport Reception</span></h3><p><span lang="zh-Hant">按航班喺接機大堂迎接貴賓，帶到上車位置。</span><span lang="en">We meet VIPs at arrivals and walk them to their car.</span></p></div>
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v16"/><path d="M16 10h3a1 1 0 0 1 1 1v10"/><path d="M8 8h1M11 8h1M8 12h1M11 12h1M8 16h1M11 16h1"/><path d="M2 21h20"/></svg></div><h3><span lang="zh-Hant">酒店接待</span><span lang="en">Hotel Reception</span></h3><p><span lang="zh-Hant">酒店門口迎賓，引導貴賓辦理入住。</span><span lang="en">A warm welcome at the door and help with check-in.</span></p></div>
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c2.8 0 5 2.2 5 5"/></svg></div><h3><span lang="zh-Hant">活動現場人員</span><span lang="en">Event Staff</span></h3><p><span lang="zh-Hant">接待、指引、現場協調，人手隨時加減。</span><span lang="en">Reception, guiding and coordination, scaled as needed.</span></p></div>
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M16 9h4a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-1v3l-4-3h-3"/></svg></div><h3><span lang="zh-Hant">翻譯及導遊</span><span lang="en">Interpreters &amp; Guides</span></h3><p><span lang="zh-Hant">多語言隨行翻譯，景點有專人講解。</span><span lang="en">Multilingual interpreters and guides on tour.</span></p></div>
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h3><span lang="zh-Hant">VIP 行程定製</span><span lang="en">VIP Itineraries</span></h3><p><span lang="zh-Hant">酒店、門票、米其林、遊艇一手包辦。</span><span lang="en">Hotels, tickets, Michelin dining and yachts arranged.</span></p></div>
+      <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-3l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v3"/><path d="M3 16h18v2a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><circle cx="7" cy="14" r="1"/><circle cx="17" cy="14" r="1"/></svg></div><h3><span lang="zh-Hant">跨境商務車</span><span lang="en">Cross-border Cars</span></h3><p><span lang="zh-Hant">港澳珠深穗 24 小時專車，大型活動車隊統籌。</span><span lang="en">24-hour cars across the GBA, fleets for big events.</span></p></div>
     </div>
   </div>
 </section>
@@ -261,12 +278,12 @@ footer{background:var(--ink);color:#C9CFD2;padding:46px 0 calc(40px + env(safe-a
 <section class="events" id="events">
   <div class="wrap">
     <div class="eyebrow">Brand Events</div>
-    <h2><span lang="zh-Hant">國際品牌活動經驗</span><span lang="en">Experience with international brands</span></h2>
-    <p class="lead"><span lang="zh-Hant">我們曾協助活動公司為多個國際奢侈品牌嘅 VIP 活動提供接待人手同車輛安排，地點包括香港同新加坡。</span><span lang="en">We have supported event agencies with reception staff and vehicles for VIP events of several international luxury brands, in Hong Kong and Singapore.</span></p>
+    <h2><span lang="zh-Hant">國際奢侈品牌活動經驗</span><span lang="en">Trusted at luxury brand events</span></h2>
+    <p class="lead"><span lang="zh-Hant">香港及新加坡多個國際品牌 VIP 活動嘅接待同車輛安排。</span><span lang="en">Reception and transport for international brands' VIP events in Hong Kong and Singapore.</span></p>
     <div class="ev-grid">
-      <div class="ev"><h3><span lang="zh-Hant">貴賓到埗</span><span lang="en">Guest arrivals</span></h3><p><span lang="zh-Hant">機場禮儀小姐按航班分批接機，翻譯同司機同步候命。</span><span lang="en">Hostesses meet guests flight by flight, with interpreters and drivers ready at the same time.</span></p></div>
-      <div class="ev"><h3><span lang="zh-Hant">大型車隊調度</span><span lang="en">Large fleet movements</span></h3><p><span lang="zh-Hant">大型活動需要大量轎車由酒店接送到場，我們統一調配路線同時間，避開塞車延誤。</span><span lang="en">For large events with many cars moving guests from hotel to venue, we plan routes and timing centrally to avoid traffic delays.</span></p></div>
-      <div class="ev"><h3><span lang="zh-Hant">VIP 觀光</span><span lang="en">VIP sightseeing</span></h3><p><span lang="zh-Hant">按主辦方行程安排專車，每個景點有禮儀小姐接待同講解。</span><span lang="en">Dedicated cars follow the organiser's programme, with hostesses welcoming and guiding guests at every stop.</span></p></div>
+      <div class="ev"><div class="evn">01</div><h3><span lang="zh-Hant">貴賓到埗</span><span lang="en">Arrivals</span></h3><p><span lang="zh-Hant">按航班分批接機，翻譯同司機同步候命。</span><span lang="en">Flight-by-flight meet and greet.</span></p></div>
+      <div class="ev"><div class="evn">02</div><h3><span lang="zh-Hant">大型車隊</span><span lang="en">Fleet movements</span></h3><p><span lang="zh-Hant">酒店到會場統一調度，避開塞車。</span><span lang="en">Hotel to venue, planned to avoid delays.</span></p></div>
+      <div class="ev"><div class="evn">03</div><h3><span lang="zh-Hant">VIP 觀光</span><span lang="en">VIP sightseeing</span></h3><p><span lang="zh-Hant">專車接送，每個景點有禮儀小姐接待。</span><span lang="en">Private cars with hostesses at every stop.</span></p></div>
     </div>
   </div>
 </section>
@@ -274,43 +291,26 @@ footer{background:var(--ink);color:#C9CFD2;padding:46px 0 calc(40px + env(safe-a
 <section>
   <div class="wrap">
     <div class="eyebrow">Why ZEYNE</div>
-    <h2><span lang="zh-Hant">點解揀 ZEYNE</span><span lang="en">Why work with us</span></h2>
+    <h2><span lang="zh-Hant">點解揀 ZEYNE</span><span lang="en">Why ZEYNE</span></h2>
     <div class="why-grid">
-      <div class="why"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-        <h3><span lang="zh-Hant">即時報價</span><span lang="en">Fast quotes</span></h3><p><span lang="zh-Hant">收到需要即時報價，快速確認安排。</span><span lang="en">Quick quotes and fast confirmation.</span></p></div>
-      <div class="why"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 0 1 16 0"/><rect x="3" y="12" width="4" height="7" rx="1"/><rect x="17" y="12" width="4" height="7" rx="1"/></svg></div>
-        <h3><span lang="zh-Hant">24 小時支援</span><span lang="en">24-hour support</span></h3><p><span lang="zh-Hant">活動期間全天候有人跟進，突發情況即時處理。</span><span lang="en">Someone is on hand around the clock during your event.</span></p></div>
-      <div class="why"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
-        <h3><span lang="zh-Hant">價錢透明</span><span lang="en">Clear pricing</span></h3><p><span lang="zh-Hant">冇隱形收費，每日完結整理明細。</span><span lang="en">No hidden charges, with a daily breakdown of what was used.</span></p></div>
-      <div class="why"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg></div>
-        <h3><span lang="zh-Hant">安全可靠</span><span lang="en">Safe and insured</span></h3><p><span lang="zh-Hant">車輛有高額保險同 GPS 定位，司機經驗豐富。</span><span lang="en">Vehicles are fully insured with GPS tracking, driven by experienced drivers.</span></p></div>
+      <div class="why"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3><span lang="zh-Hant">即時報價</span><span lang="en">Fast quotes</span></h3></div>
+      <div class="why"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1"/><rect x="17" y="13" width="4" height="6" rx="1"/></svg></div><h3><span lang="zh-Hant">24 小時支援</span><span lang="en">24-hour support</span></h3></div>
+      <div class="why"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 9h6M9 13h6"/></svg></div><h3><span lang="zh-Hant">冇隱形收費</span><span lang="en">No hidden fees</span></h3></div>
+      <div class="why"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div><h3><span lang="zh-Hant">保險及 GPS</span><span lang="en">Insured, GPS-tracked</span></h3></div>
     </div>
   </div>
 </section>
 
-<section class="clients">
-  <div class="wrap">
-    <div class="eyebrow">Who We Serve</div>
-    <h2><span lang="zh-Hant">服務對象</span><span lang="en">Who we work with</span></h2>
-    <div class="cl-grid">
-      <div class="cl"><h3><span lang="zh-Hant">品牌及活動公司</span><span lang="en">Brands &amp; event agencies</span></h3><p><span lang="zh-Hant">需要 VIP 接待、現場人手同接送嘅活動。</span><span lang="en">Events that need VIP reception, staff and transport.</span></p></div>
-      <div class="cl"><h3><span lang="zh-Hant">企業及商務人士</span><span lang="en">Companies &amp; executives</span></h3><p><span lang="zh-Hant">往返港珠澳三地嘅商務行程。</span><span lang="en">Business travel between Hong Kong, Zhuhai and Macau.</span></p></div>
-      <div class="cl"><h3><span lang="zh-Hant">旅行社</span><span lang="en">Travel agencies</span></h3><p><span lang="zh-Hant">團體接送、司機導遊、半日至多日包車。</span><span lang="en">Group transfers, driver-guides, half-day to multi-day hire.</span></p></div>
-      <div class="cl"><h3><span lang="zh-Hant">個人及家庭旅客</span><span lang="en">Private travellers</span></h3><p><span lang="zh-Hant">粵港澳度身訂造嘅行程同專車。</span><span lang="en">Tailor-made trips and private cars across the region.</span></p></div>
-    </div>
-  </div>
-</section>
-
-<section id="process">
+<section id="process" class="process">
   <div class="wrap">
     <div class="eyebrow">How It Works</div>
     <h2><span lang="zh-Hant">合作流程</span><span lang="en">How it works</span></h2>
     <div class="steps">
-      <div class="step"><h3><span lang="zh-Hant">話我哋知需要</span><span lang="en">Tell us your needs</span></h3><p><span lang="zh-Hant">WhatsApp 或電郵活動日期、地點、人數。</span><span lang="en">Send the date, venue and numbers by WhatsApp or email.</span></p></div>
-      <div class="step"><h3><span lang="zh-Hant">報價確認</span><span lang="en">Quote &amp; confirm</span></h3><p><span lang="zh-Hant">按人手同時數報價，確認後落實。</span><span lang="en">We quote by staff and hours, then confirm.</span></p></div>
-      <div class="step"><h3><span lang="zh-Hant">安排人手車輛</span><span lang="en">We arrange the team</span></h3><p><span lang="zh-Hant">配對合適人員、翻譯同車輛。</span><span lang="en">Matching staff, interpreters and cars.</span></p></div>
-      <div class="step"><h3><span lang="zh-Hant">當日現場統籌</span><span lang="en">On the day</span></h3><p><span lang="zh-Hant">有專人跟進，隨時調動。</span><span lang="en">A coordinator on site, adjusting as needed.</span></p></div>
-      <div class="step"><h3><span lang="zh-Hant">明細結算</span><span lang="en">Clear settlement</span></h3><p><span lang="zh-Hant">按實際時數整理明細。</span><span lang="en">Billed on actual hours, with a clear breakdown.</span></p></div>
+      <div class="step"><h3><span lang="zh-Hant">話我哋知需要</span><span lang="en">Tell us</span></h3><p><span lang="zh-Hant">日期、地點、人數</span><span lang="en">Date, venue, numbers</span></p></div>
+      <div class="step"><h3><span lang="zh-Hant">報價確認</span><span lang="en">Quote</span></h3><p><span lang="zh-Hant">按人手同時數</span><span lang="en">By staff and hours</span></p></div>
+      <div class="step"><h3><span lang="zh-Hant">安排團隊</span><span lang="en">We arrange</span></h3><p><span lang="zh-Hant">人員、翻譯、車輛</span><span lang="en">Staff, interpreters, cars</span></p></div>
+      <div class="step"><h3><span lang="zh-Hant">當日統籌</span><span lang="en">On the day</span></h3><p><span lang="zh-Hant">專人現場跟進</span><span lang="en">Coordinator on site</span></p></div>
+      <div class="step"><h3><span lang="zh-Hant">明細結算</span><span lang="en">Settle</span></h3><p><span lang="zh-Hant">按實際時數</span><span lang="en">On actual hours</span></p></div>
     </div>
   </div>
 </section>
